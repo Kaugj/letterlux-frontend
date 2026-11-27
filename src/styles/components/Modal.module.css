@@ -1,0 +1,65 @@
+.overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--space-4);
+    background: var(--overlay);
+    backdrop-filter: blur(2px);
+    animation: aparecer var(--duration-base) var(--ease-out);
+}
+
+.dialog {
+    width: 100%;
+    max-width: 440px;
+    max-height: calc(100dvh - var(--space-8));
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+    padding: var(--space-6);
+    background: var(--surface-raised);
+    border: 1px solid var(--outline);
+    border-radius: var(--radius-lg);
+    box-shadow: 0 24px 60px rgba(15, 30, 51, 0.35);   /* sombra neutra: o brilho branco do clay vira halo sobre o overlay escuro */
+    animation: subir var(--duration-slow) var(--ease-out);
+}
+.dialog:focus { outline: none; }
+
+.header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--space-4);
+}
+
+.title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: var(--weight-bold);
+    font-size: var(--text-lg);
+    color: var(--on-surface);
+}
+
+.closeButton {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--tap-target);
+    height: var(--tap-target);
+    margin: calc(var(--space-2) * -1) calc(var(--space-2) * -1) 0 0;
+    padding: 0;
+    background: transparent;
+    border: none;
+    border-radius: var(--radius-pill);
+    color: var(--on-surface);
+    cursor: pointer;
+    transition: background var(--duration-fast) var(--ease-out);
+}
+.closeButton:hover { background: var(--outline); }
+
+@keyframes aparecer { from { opacity: 0; } }
+@keyframes subir { from { opacity: 0; transform: translateY(8px) scale(0.98); } }

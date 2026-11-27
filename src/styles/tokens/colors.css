@@ -1,0 +1,51 @@
+:root {
+  /* ---- Neutros (paleta oficial) ----------------------------------------*/
+  --background: #f4ede0;          /* bege claro — fundo das seções claras */
+  --surface: #fffaf2;             /* creme — cards e formulários */
+  --surface-raised: #ffffff;      /* branco — modais, dropdowns */
+  --on-surface: #241f1a;          /* marrom quase preto — texto principal */
+  --on-surface-muted: #8a8072;    /* cinza amarronzado — placeholders, ícones, decoração (3.7:1) */
+  --outline: #e4d9c8;             /* bege acinzentado — divisores sutis */
+
+  /* ---- Marca (paleta oficial) ------------------------------------------*/
+  --primary: #d9a441;             /* dourado — ação principal */
+  --primary-pressed: #b8863a;     /* dourado escuro — hover/pressionado */
+  --on-primary: #241f1a;          /* texto escuro sobre dourado (7.3:1) */
+  --secondary: #0f1e33;           /* azul-marinho — hero, navbar, áreas escuras */
+  --on-secondary: #f4ede0;        /* texto claro sobre marinho (14:1) */
+  --accent: #f0c777;              /* dourado claro — estrelas, ícones de destaque */
+  --on-accent: #241f1a;
+  --success: #6fae7f;             /* verde suave */
+  --on-success: #241f1a;          /* branco só dava 2.6:1; escuro dá 6.3:1 */
+  --warning: #f0c777;
+  --on-warning: #241f1a;
+  --danger: #d1495b;              /* vermelho terroso */
+  --on-danger: #ffffff;
+
+  /* ---- Variações de acessibilidade (derivadas da paleta) ---------------
+     A paleta oficial não atinge 4.5:1 para TEXTO PEQUENO nesses casos.
+     Estes tokens mantêm o mesmo matiz, só mais escuro.                   */
+  --text-muted: #6b6153;          /* muted para TEXTO: 5.2:1 no bege, 5.8:1 no creme */
+  --text-link: #8a5f16;           /* dourado para LINK: 5.4:1 no creme (o #d9a441 dá 2.2:1) */
+  --danger-text: #b02f43;         /* erro como texto: 6.1:1 (o #d1495b dá 4.2:1) */
+  --danger-strong: #b02f43;       /* fundo de botão/badge de perigo com texto branco */
+  --success-text: #2f6b43;
+  --outline-strong: #8a8072;      /* borda de campos de formulário: 3.7:1 (WCAG 1.4.11 pede 3:1) */
+  --on-secondary-muted: #c8bfae;  /* texto secundário sobre marinho (~9:1) */
+
+  /* ---- Foco -------------------------------------------------------------*/
+  --focus-ring: #0f1e33;          /* marinho sobre claro; sobre áreas escuras é redefinido para --accent */
+
+  /* ---- Overlay -----------------------------------------------------------*/
+  --overlay: rgba(15, 30, 51, 0.55);
+
+  /* ---- Tokens semânticos ------------------------------------------------*/
+  --text-heading: var(--on-surface);
+  --text-body: var(--on-surface);
+  --text-inverse: var(--on-secondary);
+  --text-link-hover: var(--on-surface);
+  --surface-page: var(--background);
+  --surface-card: var(--surface);
+  --surface-sunken: var(--background);
+  --surface-dark: var(--secondary);
+}

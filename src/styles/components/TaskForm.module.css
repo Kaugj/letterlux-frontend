@@ -1,0 +1,32 @@
+.formulario {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+}
+
+.linha {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+}
+
+@media (min-width: 768px) {
+    .linha {
+        flex-direction: row;
+        align-items: flex-start;   /* uma mensagem de erro em um campo não estica o outro */
+    }
+    .linha > * { flex: 1; }
+}
+
+.erroGeral {
+    margin: 0;
+    font-size: var(--text-sm);
+    color: var(--danger-text);
+}
+
+.acoes {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: var(--space-3);
+}

@@ -1,0 +1,88 @@
+.card {
+    width: 100%;
+    max-width: var(--container-form);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+}
+
+.titulo {
+    font-family: var(--font-display);
+    font-weight: var(--weight-bold);
+    font-size: var(--text-xl);
+    text-align: center;
+    margin: 0;
+    color: var(--text-heading);
+}
+
+.formulario {
+   display: flex;
+   flex-direction: column;
+   gap: var(--space-4);
+}
+
+.termosCampo {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+}
+
+.termos {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-3);
+    font-size: var(--text-sm);
+    color: var(--text-muted);
+}
+
+.checkbox {
+    accent-color: var(--secondary);
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+    margin: 0;
+}
+
+.linkTermos {
+    appearance: none;
+    display: inline;
+    background: none;
+    border: none;
+    margin: 0;
+    padding: 0;
+    font: inherit;
+    font-weight: var(--weight-semibold);
+    color: var(--text-link);
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+.linkTermos:hover {
+    color: var(--text-link-hover);
+}
+
+.erroTexto {
+    color: var(--danger-text);
+    font-size: var(--text-sm);
+}
+
+.erroGeral {
+    color: var(--danger-text);
+    font-size: var(--text-sm);
+    margin: 0;
+}
+
+.rodape {
+    text-align: center;
+    font-size: var(--text-sm);
+    color: var(--text-muted);
+    margin: 0;
+}
+
+.rodape a {
+    color: var(--text-link);
+}
+
+.rodape a:hover {
+    color: var(--text-link-hover);
+}

@@ -1,0 +1,31 @@
+.wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+}
+
+/* Havia um ";" solto depois do "}" desta regra: ele invalidava a regra seguinte (.buscarIcon),
+   então a lupa ficava fora de posição, em cima do texto. */
+.buscarWrapper { position: relative; }
+
+.buscarIcon {
+    position: absolute;
+    left: var(--space-4);
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--on-surface-muted);
+    pointer-events: none;
+}
+
+/* Espaço à esquerda para a lupa (seletor mais específico que .input, sem depender da ordem do CSS) */
+.buscarWrapper input { padding-left: var(--space-12); }
+
+.selects {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-3);
+}
+
+@media (min-width: 768px) {
+    .selects { grid-template-columns: 1fr 1.25fr 1.15fr;   /* proporção pensada para o texto mais longo de cada select */ }
+}

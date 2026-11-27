@@ -1,0 +1,39 @@
+.card {
+width: 100%;
+max-width: var(--container-form);
+display: flex;
+flex-direction: column;
+gap: var(--space-4);
+text-align: center;
+}
+
+.titulo {
+font-family: var(--font-display);
+font-weight: var(--weight-bold);
+font-size: var(--text-xl);
+margin: 0;
+color: var(--text-heading);
+}
+
+.mensagem {
+color: var(--text-muted);
+font-size: var(--text-sm);
+line-height: var(--leading-normal);
+margin: 0;
+}
+
+.formulario {
+display: flex;
+flex-direction: column;
+gap: var(--space-4);
+text-align: left;
+}
+
+.rodape {
+font-size: var(--text-sm);
+margin: 0;
+}
+
+.link {
+font-weight: var(--weight-semibold);
+}

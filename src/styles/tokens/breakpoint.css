@@ -1,0 +1,6 @@
+/* Atenção: variáveis CSS não funcionam dentro de @media.
+   Estes valores servem de documentação; nas media queries use 768px / 1024px. */
+:root {
+    --breakpoint-tablet: 768px;
+    --breakpoint-desktop: 1024px;
+}

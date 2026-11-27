@@ -1,0 +1,98 @@
+.card { padding: var(--space-3) var(--space-4); }
+
+/* Concluída: só o título esmaece. Antes a opacidade 0.6 atingia o card inteiro (botões incluídos)
+   e derrubava o contraste de tudo. */
+.linha {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+/* A área clicável do checkbox é de 44px, mesmo com o desenho de 22px */
+.checkboxWrapper {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--tap-target);
+  height: var(--tap-target);
+  margin-left: calc(var(--space-2) * -1);
+}
+.checkbox {
+  width: 22px;
+  height: 22px;
+  margin: 0;
+  accent-color: var(--secondary);
+  cursor: pointer;
+}
+
+.info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+.titulo {
+  font-size: var(--text-md);
+  font-weight: var(--weight-medium);
+  line-height: var(--leading-tight);
+  color: var(--on-surface);
+  overflow-wrap: anywhere;
+}
+.concluida .titulo {
+  text-decoration: line-through;
+  text-decoration-thickness: 1px;
+  color: var(--text-muted);
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+.prazo {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+.prazo svg { flex-shrink: 0; }
+.prazoAtrasado {
+  color: var(--danger-text);
+  font-weight: var(--weight-semibold);
+}
+
+.acoes {
+  display: flex;
+  gap: var(--space-1);
+  flex-shrink: 0;
+  margin-right: calc(var(--space-2) * -1);
+}
+.iconeBotao {
+  border-color: transparent;
+  color: var(--text-muted);
+}
+.iconeExcluir:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--danger) 14%, var(--surface));
+  color: var(--danger-text);
+}
+
+.erro {
+  margin: var(--space-2) 0 0;
+  font-size: var(--text-sm);
+  color: var(--danger-text);
+}
+.confirmacaoTexto {
+  margin: 0;
+  color: var(--text-muted);
+}
+.confirmacaoTexto strong { color: var(--on-surface); }
+.confirmacaoAcoes {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-3);
+}

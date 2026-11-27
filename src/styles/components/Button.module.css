@@ -1,0 +1,95 @@
+.button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    min-height: var(--control-height);
+    font-family: var(--font-body);
+    font-weight: var(--weight-semibold);
+    line-height: 1;
+    text-decoration: none;
+    white-space: nowrap;
+    border: 1px solid transparent;
+    border-radius: var(--radius-pill);
+    cursor: pointer;
+    transition: box-shadow var(--duration-base) var(--ease-out),
+                transform var(--duration-fast) var(--ease-out),
+                background var(--duration-base) var(--ease-out),
+                color var(--duration-base) var(--ease-out);
+}
+.button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Tamanhos: a altura mínima é o que alinha botões, inputs e selects lado a lado */
+.sm { min-height: 36px; padding: 0 var(--space-4); font-size: var(--text-sm); }
+.md { padding: 0 var(--space-6); font-size: var(--text-base); }
+.lg { min-height: 56px; padding: 0 var(--space-8); font-size: var(--text-md); }
+
+/* Principal: dourado, texto escuro */
+.primary {
+    background: var(--primary);
+    color: var(--on-primary);
+    box-shadow: var(--shadow-md);
+}
+.primary:hover:not(:disabled) {
+    background: var(--primary-pressed);
+    color: var(--on-primary);
+}
+.primary:active:not(:disabled) {
+    box-shadow: var(--shadow-pressed);
+    transform: translateY(1px);
+}
+
+/* Secundário: marinho com texto claro */
+.secondary {
+    background: var(--secondary);
+    color: var(--on-secondary);
+    box-shadow: var(--shadow-md);
+}
+.secondary:hover:not(:disabled) {
+    background: #1b3050;
+    color: var(--accent);
+}
+.secondary:active:not(:disabled) {
+    box-shadow: var(--shadow-pressed);
+    transform: translateY(1px);
+}
+
+/* Ghost: sem preenchimento, para ações terciárias (Cancelar, editar, excluir) */
+.ghost {
+    background: transparent;
+    color: var(--on-surface);
+    border-color: var(--outline-strong);
+}
+.ghost:hover:not(:disabled) { background: var(--outline); color: var(--on-surface); }
+.ghost:active:not(:disabled) { transform: translateY(1px); }
+
+/* Perigo: ação destrutiva (texto branco sobre vermelho escurecido, 6:1) */
+.danger {
+    background: var(--danger-strong);
+    color: var(--on-danger);
+    box-shadow: var(--shadow-md);
+}
+.danger:hover:not(:disabled) { background: #8f2436; color: var(--on-danger); }
+.danger:active:not(:disabled) { box-shadow: var(--shadow-pressed); transform: translateY(1px); }
+
+/* Inverse: contorno claro, para usar sobre azul-marinho (hero, navbar) */
+.inverse {
+    background: transparent;
+    color: var(--on-secondary);
+    border-color: rgba(244, 237, 224, 0.55);
+}
+.inverse:hover:not(:disabled) {
+    background: rgba(244, 237, 224, 0.12);
+    border-color: var(--on-secondary);
+    color: var(--on-secondary);
+}
+
+/* Botão só com ícone: quadrado do tamanho do alvo de toque */
+.icone {
+    width: var(--tap-target);
+    min-height: var(--tap-target);
+    padding: 0;
+}

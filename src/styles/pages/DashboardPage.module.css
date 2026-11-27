@@ -1,0 +1,119 @@
+.wrapper {
+    width: 100%;
+    max-width: var(--container-content);
+    margin: 0 auto;
+    padding: var(--space-8) var(--space-4);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+}
+
+.cabecalho {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+}
+
+.titulo {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: var(--weight-bold);
+    font-size: var(--text-xl);
+    color: var(--text-heading);
+}
+
+.subtitulo {
+    margin: 0;
+    color: var(--text-muted);
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-4);
+}
+
+@media (min-width: 768px) {
+    .stats { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+.proximasCard {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+}
+
+.proximasCabecalho {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-4);
+}
+
+.proximasTitulo {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: var(--weight-semibold);
+    font-size: var(--text-md);
+}
+
+.verTodas {
+    font-size: var(--text-sm);
+    font-weight: var(--weight-semibold);
+    white-space: nowrap;
+}
+
+.proximasLista {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+}
+
+/* Linha sobre --background: antes era --surface sobre --surface, ou seja, invisível */
+.proximasItem {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2) var(--space-3);
+    min-height: var(--control-height);
+    padding: var(--space-2) var(--space-4);
+    background: var(--background);
+    border-radius: var(--radius-md);
+}
+
+.proximaTitulo {
+    order: -1;          /* no celular o título ocupa a linha de cima, inteiro */
+    flex: 1 0 100%;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.proximaPrazo {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+    font-size: var(--text-sm);
+    color: var(--text-muted);
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+}
+.proximaPrazo { margin-left: auto; }
+.proximaPrazo svg { flex-shrink: 0; }
+
+/* Todas as badges de prioridade com a mesma largura: os títulos começam alinhados */
+.proximasItem > span:first-child { min-width: 76px; justify-content: center; }
+
+@media (min-width: 520px) {
+    .proximasItem { flex-wrap: nowrap; }
+    .proximaTitulo { order: 0; flex: 1 1 0; }
+}
+
+.proximaPrazoAtrasado {
+    color: var(--danger-text);
+    font-weight: var(--weight-semibold);
+}

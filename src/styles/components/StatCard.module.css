@@ -1,0 +1,40 @@
+.card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    text-align: center;
+    gap: var(--space-1);
+    padding: var(--space-5) var(--space-4);
+}
+
+.iconWrapper {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    margin-bottom: var(--space-1);
+    border-radius: var(--radius-pill);
+    background: var(--background);
+    color: var(--text-muted);
+}
+
+.valor {
+    font-family: var(--font-display);
+    font-weight: var(--weight-bold);
+    font-size: var(--text-2xl);
+    line-height: var(--leading-tight);
+    color: var(--text-heading);
+    font-variant-numeric: lining-nums tabular-nums;
+}
+
+.label {
+    font-size: var(--text-sm);
+    color: var(--text-muted);
+}
+
+/* O tom colore só o ícone; o número continua escuro para manter o contraste. */
+.primary .iconWrapper { background: color-mix(in srgb, var(--primary) 25%, var(--surface)); color: var(--text-link); }
+.success .iconWrapper { background: color-mix(in srgb, var(--success) 25%, var(--surface)); color: var(--success-text); }
+.danger  .iconWrapper { background: color-mix(in srgb, var(--danger) 15%, var(--surface));  color: var(--danger-text); }
