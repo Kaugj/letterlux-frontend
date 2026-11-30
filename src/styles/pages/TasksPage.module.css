@@ -24,3 +24,12 @@
   color: var(--text-muted);
 }
 .card { display: block; }
+/* Rodapé da lista: quantas tarefas aparecem e o botão "Carregar mais". */
+.paginacao {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  color: var(--on-surface-muted);
+  font-size: var(--text-sm);
+}
