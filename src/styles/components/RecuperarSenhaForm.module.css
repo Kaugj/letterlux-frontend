@@ -37,3 +37,10 @@ margin: 0;
 .link {
 font-weight: var(--weight-semibold);
 }
+
+/* Erro que veio da API (ex.: o serviço de e-mail não respondeu). */
+.erroGeral {
+ color: var(--danger);
+ font-size: var(--text-sm);
+ margin: 0;
+}

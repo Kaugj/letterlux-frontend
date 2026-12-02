@@ -9,7 +9,8 @@ import { LoginPage } from '../pages/LoginPage';
 import { NotFoundPage } from '../pages/NotFoundPage';
 import { Register } from '../pages/Register';
 import { RecuperarSenhaPage } from '../pages/RecuperarSenhaPage';
-import { DashboardPage } from '../components/DashboardPage';
+import { RedefinirSenhaPage } from '../pages/RedefinirSenhaPage'
+import { DashboardPage } from '../pages/DashboardPage';
 import { TasksPage } from '../pages/TasksPage';
 import { AnalyticsPage } from '../pages/AnalyticsPage';
 /**sessão de rotas privadas */
@@ -28,6 +29,7 @@ const routeConfig = [
             {path:'/register', element: <Register/>},
             {path: '/about', element: <About/>},
             {path: '/recuperar-senha', element: <RecuperarSenhaPage/>},
+            {path: '/redefinir-senha', element: <RedefinirSenhaPage /> },
             {path: '*', element: <NotFoundPage/>}
         ],
     },
