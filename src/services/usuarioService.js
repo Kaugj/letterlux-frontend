@@ -1,4 +1,4 @@
-import { ErroHttp, requisicao } from "./httpClient";
+import { ErroHttp, requisicao } from './httpClient.js';
 
 async function verificarCredenciais(email, senha) {
     try {
