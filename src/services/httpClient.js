@@ -65,7 +65,7 @@ async function requisicao(caminho, opcoes) {
 
 async function requisicaoPaginada(caminho, opcoes) {
   const { dados, resposta } = await enviar(caminho, opcoes)
-  const total = Number(resposta.headers.get('X-Total-Count') ?? dados.length)
+  const total = Number(resposta.headers.get('X-Total-Count') ?? dados?.length ?? 0)
   return { itens: dados, total }
 }
 
