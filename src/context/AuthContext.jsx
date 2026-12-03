@@ -1,51 +1,72 @@
 import { createContext, useContext, useEffect, useState } from 'react'
+import { registrarAoSessaoInvalida } from '../services/httpClient'
 import { usuarioService } from '../services/usuarioService'
-import { LerUsuarioIdPersistido, PersistirUsuarioId } from './AuthStorage'
+import { lerToken, persistirToken } from '../context/authStorage'
+
 const AuthContext = createContext(null)
+
 function AuthProvider({ children }) {
   const [usuario, setUsuario] = useState(null)
   const [carregando, setCarregando] = useState(true)
+
   useEffect(() => {
     let cancelado = false
+
+    registrarAoSessaoInvalida(() => {
+      persistirToken(null)
+      setUsuario(null)
+    })
+
     async function hidratar() {
-      const usuarioIdPersistido = LerUsuarioIdPersistido()
-        if (!usuarioIdPersistido) {
-          return
+      if (!lerToken()) {
+        return
+      }
+
+      try {
+        const conta = await usuarioService.buscarContaAtual()
+        if (!cancelado) {
+          setUsuario(conta)
         }
-        const encontrado = await usuarioService.buscarPorId(usuarioIdPersistido)
-        if (cancelado) {
-          return
-        }
-        if (encontrado) {
-          setUsuario(encontrado)
-        } else {
-          PersistirUsuarioId(null)
-        }
+      } catch {
+        // 401 já foi tratado pelo httpClient; API fora do ar = segue deslogado
+      }
     }
-    hidratar().finally(() => !cancelado && setCarregando(false))
+
+    hidratar().finally(() => {
+      if (!cancelado) {
+        setCarregando(false)
+      }
+    })
+
     return () => {
-        cancelado = true
+      cancelado = true
     }
   }, [])
-  async function login(email, senha) {
-    const encontrado = await usuarioService.verificarCredenciais(email, senha)
-    if (!encontrado) {
-        return null
-    }
-    setUsuario(encontrado)
-    PersistirUsuarioId(encontrado.id)
-    return encontrado
+
+  function abrirSessao(sessao) {
+    persistirToken(sessao.accessToken)
+    setUsuario(sessao.usuario)
+    return sessao.usuario
   }
+
+  async function login(email, senha) {
+    const sessao = await usuarioService.verificarCredenciais(email, senha)
+    if (!sessao) {
+      return null
+    }
+    return abrirSessao(sessao)
+  }
+
   function logout() {
     setUsuario(null)
-    PersistirUsuarioId(null)
+    persistirToken(null)
   }
+
   async function cadastrar(dados) {
-    const novoUsuario = await usuarioService.criar(dados)
-    setUsuario(novoUsuario)
-    PersistirUsuarioId(novoUsuario.id)
-    return novoUsuario
+    await usuarioService.criar(dados)
+    return login(dados.email, dados.senha)
   }
+
   const valor = {
     usuario,
     autenticado: !!usuario,
@@ -54,8 +75,10 @@ function AuthProvider({ children }) {
     logout,
     cadastrar,
   }
+
   return <AuthContext.Provider value={valor}>{children}</AuthContext.Provider>
 }
+
 function useAuth() {
   const contexto = useContext(AuthContext)
   if (!contexto) {
@@ -63,4 +86,5 @@ function useAuth() {
   }
   return contexto
 }
+
 export { AuthProvider, useAuth }

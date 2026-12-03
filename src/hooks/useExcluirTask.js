@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { taskService } from '../services/tasksService'
+import { taskService } from '../services/taskService'
 function useExcluirTask(aoConcluir) {
   const [enviando, setEnviando] = useState(false)
   const [erro, setErro] = useState(null)
